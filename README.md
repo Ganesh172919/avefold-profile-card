@@ -2,6 +2,10 @@
 
 A responsive, standalone profile card built with OpenAI Codex for the AveFold Software Engineer practical assignment. All HTML, CSS, JavaScript, icons, and artwork are in `index.html`. No installation, build process, external fonts, or network connection is required.
 
+**Live site:** <https://ganesh-avefold-profile.vercel.app>
+
+**Source:** <https://github.com/Ganesh172919/avefold-profile-card>
+
 ## Open the page
 
 Double-click `index.html` to open it in a modern browser such as Edge, Chrome, Firefox, or Safari.
@@ -19,7 +23,7 @@ For a local preview, run `python -m http.server 8000 --bind 127.0.0.1` from this
 
 ## Personalise before submitting
 
-The profile uses J GANESH KUMAR REDDY as the name. The role, skills, bio, availability, location, and `ganesh@example.com` email are editable sample content. Replace them with your own details where appropriate.
+The profile uses the supplied name J GANESH KUMAR REDDY and email `kumarreddyganesh126@gmail.com`. The role, skills, bio, availability, and location are editable sample content. Adjust them to match your experience where appropriate.
 
 Edit the marked areas in `index.html`. If you change the email, update both the text and `mailto:` destination on `#email-address`; copying and contact downloads automatically use the displayed text. Update the page title, meta description, initials artwork, and wordmark if changing the name.
 
@@ -43,10 +47,16 @@ Checked in the Codex in-app browser and desktop Google Chrome:
 | Copy email | Success feedback appears for the displayed address; native clipboard copying was verified in Chrome during the initial implementation. |
 | Clipboard denied by a test Permissions-Policy header | Manual-copy dialog opens with the address selected. Done and Escape close it and return focus to Copy email. |
 | Browser storage blocked by a test CSP sandbox | Theme switching continues to work for the current page. |
-| Save contact | A real `.vcf` file downloads; its contents include J GANESH KUMAR REDDY, Software Engineer, and `ganesh@example.com`. |
+| Save contact | A real `.vcf` file downloads; its contents include J GANESH KUMAR REDDY, Software Engineer, and `kumarreddyganesh126@gmail.com`. |
 | Normal-page browser console | No warnings or errors recorded. |
 
-The in-app browser's virtual clipboard could not verify native clipboard contents, so the successful copy was checked separately in desktop Chrome. Temporary test pages and servers are separate from the delivered HTML.
+The in-app browser's virtual clipboard could not verify native clipboard contents, so the initial copy implementation was checked separately in desktop Chrome. Temporary test pages and servers are separate from the delivered HTML. After personalisation, the full name was checked at a 390px mobile width and the downloaded contact card was inspected again.
+
+## Deployment
+
+The site is deployed to Vercel as a static HTML page. `vercel.json` specifies no framework, no build command, and the project root as the output directory. `.gitignore` excludes local deployment metadata and environment files; `.vercelignore` keeps the README and local metadata out of the deployed site.
+
+To deploy updates with an authenticated Vercel CLI, run `vercel --prod` in this folder. Automatic deployments from GitHub are not configured: Vercel requires a GitHub login connection on the account before it can link this repository. The current production deployment does not depend on that connection.
 
 ## Assignment submission
 
